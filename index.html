@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grafana for Belrise Industries — Manufacturing Use Cases</title>
+<style>
+:root{--pr:#F46800;--prl:#FFF4EB;--ac:#3B7CDD;--acl:#EBF2FC;--gn:#1A7F4B;--gnl:#E8F5EE;--pu:#8B5CF6;--pul:#F3EFFF;--tl:#0D9488;--tll:#ECFDF5;--st:#475569;--stl:#F1F5F9;--am:#D97706;--aml:#FFFBEB;--g50:#F9FAFB;--g100:#F3F4F6;--g200:#E5E7EB;--g500:#6B7280;--g700:#374151;--g900:#111827;--w:#FFF;--sh:0 1px 2px rgba(0,0,0,.05);--shm:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);--r:12px;--rs:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;background:var(--g50);color:var(--g900);line-height:1.6;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:52px 36px 44px;text-align:center}
+.hero .logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.hero .logo svg{width:32px;height:32px}
+.hero .logo span{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+.hero h1{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.hero .sub{font-size:1rem;opacity:.88;max-width:640px;margin:0 auto 20px;line-height:1.7}
+.hero .br{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.hero .b{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:4px 13px;font-size:.74rem;font-weight:600}
+.toc{background:var(--w);border-bottom:1px solid var(--g200);padding:12px 36px;position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+.toc-in{max-width:960px;margin:0 auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.toc a{color:var(--g700);text-decoration:none;font-size:.74rem;font-weight:600;padding:5px 12px;border-radius:18px;transition:all .2s;white-space:nowrap}
+.toc a:hover{background:var(--stl);color:var(--st)}
+.con{max-width:960px;margin:0 auto;padding:32px 20px 70px}
+.sh{margin:42px 0 14px;display:flex;align-items:center;gap:12px}
+.sh:first-child{margin-top:0}
+.sn{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0;color:#fff}
+.sh h2{font-size:1.3rem;font-weight:800;color:var(--g900);letter-spacing:-.02em}
+.sd{color:var(--g500);font-size:.86rem;margin-bottom:18px;max-width:800px}
+.c{background:var(--w);border:1px solid var(--g200);border-radius:var(--r);padding:22px;margin-bottom:14px;box-shadow:var(--sh);transition:box-shadow .2s}
+.c:hover{box-shadow:var(--shm)}
+.c h3{font-size:.95rem;font-weight:700;margin-bottom:7px;color:var(--g900)}
+.c p,.c li{color:var(--g700);font-size:.86rem;line-height:1.7}
+.c ul,.c ol{padding-left:18px}.c li{margin-bottom:5px}
+.tag{display:inline-block;font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.03em;margin-right:4px;margin-bottom:4px}
+.ref{background:var(--g50);border:1px solid var(--g200);border-radius:var(--rs);padding:12px 16px;margin-top:12px;font-size:.83rem;color:var(--g700)}
+.ref strong{color:var(--g900)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.gi{background:var(--w);border:1px solid var(--g200);border-radius:var(--rs);padding:16px}
+.gi h4{font-size:.85rem;font-weight:700;margin-bottom:4px;color:var(--g900)}
+.gi p{font-size:.82rem;color:var(--g700);line-height:1.6}
+.highlight{background:linear-gradient(135deg,var(--prl) 0%,#FFF 100%);border:1px solid #FFD9B8;border-radius:var(--r);padding:22px;margin:20px 0}
+.highlight h3{color:var(--pr);font-size:1rem;font-weight:800;margin-bottom:8px}
+.highlight p{color:var(--g700);font-size:.86rem;line-height:1.7}
+.ct{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);border:1px solid var(--g200)}
+.ct th{background:var(--g100);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--g500);padding:10px 14px;text-align:left}
+.ct td{padding:10px 14px;font-size:.84rem;color:var(--g700);background:var(--w);border-top:1px solid var(--g100);vertical-align:top}
+.ct tr:hover td{background:var(--g50)}
+.dv{border:none;border-top:2px dashed var(--g200);margin:42px 0 8px}
+.ft{text-align:center;padding:24px;color:var(--g500);font-size:.74rem;border-top:1px solid var(--g200);margin-top:40px}
+.ft a{color:var(--ac);text-decoration:none}
+@media(max-width:700px){.hero h1{font-size:1.4rem}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="logo">
+<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="#F46800"/><path d="M16 6c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10S21.5 6 16 6zm0 17c-3.9 0-7-3.1-7-7s3.1-7 7-7 7 3.1 7 7-3.1 7-7 7z" fill="#fff"/><circle cx="16" cy="16" r="3" fill="#fff"/></svg>
+<span>Grafana Labs</span>
+</div>
+<h1>Grafana for Manufacturing</h1>
+<p class="sub">How Grafana helps multi-plant manufacturing groups unify production monitoring, reduce downtime, and scale digital operations — without replacing existing systems.</p>
+<div class="br">
+<span class="b">Prepared for Belrise Industries</span>
+<span class="b">June 2026</span>
+</div>
+</div>
+
+<nav class="toc">
+<div class="toc-in">
+<a href="#what">What is Grafana</a>
+<a href="#usecases">Use Cases</a>
+<a href="#why">Why Grafana</a>
+<a href="#deploy">Deployment Options</a>
+<a href="#start">Getting Started</a>
+</div>
+</nav>
+
+<div class="con">
+
+<!-- WHAT IS GRAFANA -->
+<div id="what" class="sh"><div class="sn" style="background:var(--pr)">G</div><h2>What is Grafana?</h2></div>
+
+<div class="c">
+<p>Grafana is the world's most widely adopted open-source observability and visualization platform. It connects to <strong>150+ data sources</strong> — from PLCs, historians, and SCADA systems on the shop floor to ERP databases, cloud infrastructure, and IT monitoring tools — and presents everything in a single, unified dashboard layer.</p>
+<p style="margin-top:10px;">Grafana <strong>does not replace your existing systems</strong>. It queries data where it already lives and gives your team one place to see everything — from equipment health on the production floor to ERP performance and IT infrastructure — with role-based access controls and full audit logging.</p>
+<p style="margin-top:10px;">Grafana is used by organisations including <strong>Siemens, CLAAS, Komatsu, Salesforce, Bloomberg,</strong> and <strong>J.P. Morgan Chase</strong>, with over 20 million users globally.</p>
+</div>
+
+<div class="grid2">
+<div class="gi" style="border-top:3px solid var(--pr)">
+<h4>🔌 150+ Data Source Plugins</h4>
+<p>OPC UA, Modbus, MQTT for OT. SAP HANA, Oracle, PostgreSQL, MySQL, MongoDB, SQL Server for ERP/databases. AWS, Azure, GCP for cloud. Prometheus, InfluxDB, Elasticsearch for IT.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--ac)">
+<h4>🔒 Role-Based Access Control</h4>
+<p>Plant engineers see OT dashboards. IT sees infrastructure. Leadership sees group-wide KPIs. Full audit logging and SOC 2 Type II certification for compliance.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--gn)">
+<h4>📊 Open Source</h4>
+<p>Grafana OSS is free forever (AGPLv3). Dashboards are portable JSON. Instrumentation uses OpenTelemetry (open standard). No vendor lock-in.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--pu)">
+<h4>🏭 IT + OT in One Platform</h4>
+<p>The only platform that natively bridges IT infrastructure monitoring and OT production monitoring in a single view. SCADA vendors cannot see IT. IT tools cannot see the shop floor. Grafana connects both.</p>
+</div>
+</div>
+
+
+<!-- USE CASES -->
+<hr class="dv">
+<div id="usecases" class="sh"><div class="sn" style="background:var(--gn)">📋</div><h2>Manufacturing Use Cases</h2></div>
+<p class="sd">Five use cases relevant to multi-plant automotive component manufacturers, ranked by typical impact and speed to value.</p>
+
+<!-- UC1 -->
+<div class="c" style="border-left:4px solid var(--am)">
+<h3>1. Multi-Plant Unified Dashboard — OEE & Equipment Health</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--aml);color:var(--am)">Highest Impact</span> <span class="tag" style="background:var(--gnl);color:var(--gn)">Quick to Deploy</span></p>
+
+<p><strong>The Challenge:</strong> Multi-plant manufacturing groups with diverse processes (press shops, moulding, foundry, plating, assembly) typically track OEE and equipment health differently at each site. Getting a group-wide view means manually consolidating spreadsheets. When an OEM customer requests cross-plant quality data, the response time is measured in days, not minutes.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Connect to each plant's existing data sources (PLCs via OPC UA/Modbus, historians, databases, MES) via native plugins — <strong>no data migration required</strong></li>
+<li>Build a Group-level Fleet Dashboard: all plants on one screen with real-time OEE (Availability × Performance × Quality), rejection rates, and equipment utilisation</li>
+<li>Drill from Group → State → Plant → Line → Machine with a single click</li>
+<li>Shop-floor TVs (kiosk mode) for operators, tablets for line managers, desktops for leadership</li>
+<li>Template dashboards once at one plant, then replicate across all sites with Grafana's provisioning</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> Siemens built their Insights Hub "Dashboard Designer" on Grafana to serve plant operators and automation engineers globally with role-based production dashboards. CLAAS unified monitoring across SAP, Salesforce, SQL Server, and MongoDB into a single Grafana platform, covering ~50% of their services.
+</div>
+</div>
+
+<!-- UC2 -->
+<div class="c" style="border-left:4px solid var(--pu)">
+<h3>2. Foundry & Furnace Condition-Based Monitoring</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--pul);color:var(--pu)">High Value</span> <span class="tag" style="background:var(--prl);color:var(--pr)">Downtime Prevention</span></p>
+
+<p><strong>The Challenge:</strong> High-value assets like induction furnaces, moulding lines, and auto-pour systems generate continuous sensor data — temperature, power draw, vibration, efficiency. If critical parameters drift, product quality degrades (porosity, shrinkage in castings). Unplanned downtime on a line supplying major OEMs triggers delivery penalties.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Monitor furnace temperature, power draw, efficiency, and cooling cycle in real time via existing sensors and pyrometers</li>
+<li>Context-aware alerting: fire alerts only when temperature increase >5° AND efficiency drop >5% — eliminates alert fatigue</li>
+<li>Flowchart visualisations mapping sensor data to physical equipment with colour-coded health indicators</li>
+<li>Track moulding line speed, sand plant quality, and tundish fill levels alongside furnace data in one view</li>
+<li>Historical baseline comparison enables predictive maintenance scheduling</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> Sitech Services uses Grafana Cloud for condition-based monitoring of chemical and process equipment — a single engineer remotely monitors hundreds of assets. Komatsu built KMAP (~700 active users) for real-time equipment health monitoring and abnormal behaviour detection.
+</div>
+</div>
+
+<!-- UC3 -->
+<div class="c" style="border-left:4px solid var(--ac)">
+<h3>3. IT/OT Convergence — One View Across Shop Floor & Cloud</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--acl);color:var(--ac)">Strategic</span> <span class="tag" style="background:var(--stl);color:var(--st)">IT Leadership Priority</span></p>
+
+<p><strong>The Challenge:</strong> IT manages ERP, networking, cloud workloads, and cybersecurity. OT teams manage PLCs, SCADA, and production data. When a production delay occurs and the root cause could be an ERP outage, a network issue, or an equipment failure, investigation requires checking separate tools with no shared context — slowing resolution time.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Single platform connecting IT sources (ERP databases, cloud infrastructure, network devices, servers) AND OT sources (PLCs, historians, SCADA, MES)</li>
+<li>RBAC ensures plant engineers see OT dashboards, IT sees infrastructure, and leadership sees everything — with full audit logging</li>
+<li>Correlate events across domains: "ERP response time spiked at 14:32 AND press line #3 stopped at 14:33" — investigate as one incident</li>
+<li>100+ out-of-the-box integrations for common IT infrastructure (databases, network devices, middleware)</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> CLAAS connected SAP, Salesforce, SQL Server, and MongoDB into a single Grafana platform. The team described the shift: "Open your minds and think about what could we do with all the information stored in those data sources."
+</div>
+</div>
+
+<!-- UC4 -->
+<div class="c" style="border-left:4px solid var(--pr)">
+<h3>4. New Plant / New Division — Monitoring from Day 1</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--prl);color:var(--pr)">Greenfield</span> <span class="tag" style="background:var(--gnl);color:var(--gn)">New Facility</span></p>
+
+<p><strong>The Challenge:</strong> New manufacturing facilities — especially those producing different product types (e.g., EV components vs. traditional metal or foundry) — generate entirely new data streams. Motor test stands produce torque, RPM, thermal, and vibration data. Charger test systems produce electrical efficiency data. Existing OT monitoring was not designed for these workloads.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Start fresh: deploy Grafana Alloy agents on new plant edge devices from day one</li>
+<li>Build product-specific dashboards: test pass/fail rates, thermal compliance, efficiency curves</li>
+<li>Federate into the Group-level dashboard so new and existing operations are visible side by side</li>
+<li>Usage-based pricing means monitoring scales as the facility grows — no per-host or per-seat penalties</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> United Manufacturing Hub (UMH) chose Grafana as the core visualisation component of their open-source IIoT platform — data flows from PLCs via MQTT and Kafka into TimescaleDB, and Grafana visualises OEE, temperature, flow rates, and process metrics. As they put it: "Grafana has become the de facto standard for visualisation in IIoT."
+</div>
+</div>
+
+<!-- UC5 -->
+<div class="c" style="border-left:4px solid var(--tl)">
+<h3>5. Energy Management Across Sites</h3>
+<p style="margin-bottom:10px;"><span class="tag" style="background:var(--tll);color:var(--tl)">Sustainability</span> <span class="tag" style="background:var(--aml);color:var(--am)">Cost Reduction</span></p>
+
+<p><strong>The Challenge:</strong> Manufacturing groups with energy-intensive processes (foundry, plating, press shops) face energy as a top-3 operating cost. As listed companies, ESG reporting is increasingly expected. But energy data is often buried in utility meters with no real-time per-line or per-shift visibility.</p>
+
+<p style="margin-top:10px;"><strong>How Grafana Addresses It:</strong></p>
+<ul>
+<li>Connect energy meters (Modbus, MQTT) alongside production data — same platform, same dashboards</li>
+<li>Calculate energy intensity KPIs: kWh per unit produced, kWh per shift, energy cost per line</li>
+<li>Track against sustainability targets with burn-rate indicators</li>
+<li>Historical trend analysis for seasonal optimisation and utility contract renegotiation</li>
+</ul>
+
+<div class="ref">
+<strong>Reference:</strong> Abriso Jiffy uses Grafana dashboards to track energy consumption per batch (kWh/m³) alongside production KPIs, catching efficiency drops and optimising energy use per production line.
+</div>
+</div>
+
+
+<!-- WHY GRAFANA -->
+<hr class="dv">
+<div id="why" class="sh"><div class="sn" style="background:var(--ac)">✓</div><h2>Why Grafana</h2></div>
+
+<table class="ct">
+<thead><tr><th style="width:30%">Capability</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td><strong>Open Source</strong></td><td>Grafana OSS is free forever under the AGPLv3 licence. Your team can install it on your own infrastructure and evaluate it at zero cost. No procurement cycle required for an initial proof of concept.</td></tr>
+<tr><td><strong>Data Stays Where It Is</strong></td><td>Grafana does not require data migration. It queries your existing PLCs, historians, MES, ERP databases, and cloud systems in place via native plugins. Critical for multi-plant groups where each site runs different systems.</td></tr>
+<tr><td><strong>IT and OT in One Platform</strong></td><td>The only platform that natively connects IT infrastructure monitoring (ERP, cloud, network, servers) and OT production monitoring (PLCs, SCADA, historians, MES) in a single view.</td></tr>
+<tr><td><strong>150+ Data Source Plugins</strong></td><td>OPC UA, Modbus, MQTT for OT. SAP HANA, Oracle, PostgreSQL, MySQL, SQL Server, MongoDB for databases. AWS, Azure, GCP for cloud. Prometheus, InfluxDB, Elasticsearch for IT monitoring.</td></tr>
+<tr><td><strong>Role-Based Access Control</strong></td><td>Built-in RBAC and full audit logging. Plant engineers see OT dashboards. IT sees infrastructure. Leadership sees group-wide KPIs. Supports IATF 16949 and OEM audit trail requirements.</td></tr>
+<tr><td><strong>Usage-Based Pricing</strong></td><td>No per-host, per-seat, or per-dashboard fees. You pay only for the telemetry you send. As you add plants, sensors, and test stands, monitoring cost scales linearly with actual usage.</td></tr>
+<tr><td><strong>Adaptive Telemetry</strong></td><td>Automatically identifies and removes unused metrics, typically reducing ingest costs by 30-40%. Significant for large manufacturing environments generating high volumes of sensor data.</td></tr>
+<tr><td><strong>No Vendor Lock-In</strong></td><td>Dashboards are portable JSON files. Instrumentation uses OpenTelemetry (open standard). Your work is fully portable and not locked to a single vendor.</td></tr>
+<tr><td><strong>SOC 2 Type II Certified</strong></td><td>Grafana Cloud includes SOC 2 Type II certification, encryption at rest and in transit, and comprehensive compliance controls for regulatory and OEM audit requirements.</td></tr>
+<tr><td><strong>Global Adoption</strong></td><td>20+ million users globally. Grafana is the most widely adopted observability platform among Indian engineering teams across SaaS, fintech, e-commerce, and increasingly manufacturing and industrial environments.</td></tr>
+</tbody>
+</table>
+
+
+<!-- DEPLOYMENT OPTIONS -->
+<hr class="dv">
+<div id="deploy" class="sh"><div class="sn" style="background:var(--pu)">🖥</div><h2>Deployment Options</h2></div>
+<p class="sd">Three options to match your data residency and operational requirements. Many teams run a hybrid approach.</p>
+
+<div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+<div class="gi" style="border-top:3px solid var(--gn)">
+<h4>Grafana OSS</h4>
+<p style="margin-bottom:6px;"><span class="tag" style="background:var(--gnl);color:var(--gn)">Free Forever</span></p>
+<p>Fully self-hosted on your own infrastructure. Data never leaves your facility. AGPLv3 licence. Community support. Ideal for initial evaluation and teams with DevOps maturity.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--ac)">
+<h4>Grafana Cloud</h4>
+<p style="margin-bottom:6px;"><span class="tag" style="background:var(--acl);color:var(--ac)">Managed Service</span></p>
+<p>Fully managed by Grafana Labs. Runs on <strong>AWS Mumbai</strong> for data residency in India. Generous free tier (10K metrics, 50GB logs, 50GB traces). Usage-based pricing. SOC 2 Type II. PrivateLink included at no extra cost.</p>
+</div>
+<div class="gi" style="border-top:3px solid var(--pu)">
+<h4>Grafana Enterprise</h4>
+<p style="margin-bottom:6px;"><span class="tag" style="background:var(--pul);color:var(--pu)">On-Premises</span></p>
+<p>On-premises deployment with enterprise support, SSO/SAML, advanced RBAC, reporting, and SLA. Data stays entirely within your network. For organisations with strict data sovereignty requirements.</p>
+</div>
+</div>
+
+<div class="c" style="margin-top:14px;">
+<h3>Hybrid Approach</h3>
+<p>Many manufacturing teams run <strong>Grafana Enterprise on-premises</strong> for sensitive OT production data that must stay on the plant network, and <strong>Grafana Cloud (AWS Mumbai)</strong> for IT infrastructure and cloud workloads. Both environments are managed from a single interface.</p>
+</div>
+
+
+<!-- GETTING STARTED -->
+<hr class="dv">
+<div id="start" class="sh"><div class="sn" style="background:var(--pr)">→</div><h2>Suggested Next Step</h2></div>
+
+<div class="highlight">
+<h3>Zero-Cost Proof of Concept — 4 to 6 Weeks</h3>
+<p>The typical starting point is a pilot on <strong>one plant</strong>. Connect 2-3 existing data sources (e.g., a historian, MES database, or PLC gateway), build OEE and equipment health dashboards, and evaluate the fit for your environment.</p>
+<p style="margin-top:10px;">Options for the pilot plant:</p>
+<ul style="padding-left:18px;margin-top:6px;">
+<li><strong>New eMobility facility (Pune):</strong> Greenfield — no legacy to untangle, start with clean monitoring from day one</li>
+<li><strong>Most digitally advanced plant:</strong> Already has IoT data flowing — fastest time to a working dashboard</li>
+<li><strong>Any Chakan-area facility:</strong> Proximity to headquarters for easy collaboration during the POC</li>
+</ul>
+<p style="margin-top:10px;">The evaluation uses <strong>Grafana OSS (free)</strong> or the <strong>Grafana Cloud free tier</strong>. No procurement cycle, no cost commitment, no vendor lock-in. If the POC demonstrates value, the dashboards and configurations built during the pilot become the template for other plants.</p>
+</div>
+
+<div class="c">
+<h3>What a POC Typically Looks Like</h3>
+<table class="ct">
+<thead><tr><th>Week</th><th>Activity</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td><strong>Week 1</strong></td><td>Environment setup. Install Grafana on plant infrastructure or activate Cloud free tier. Connect first 2-3 data sources.</td><td>Grafana querying live plant data</td></tr>
+<tr><td><strong>Week 2-3</strong></td><td>Build initial dashboards: OEE, equipment health, process parameters. Configure role-based access for different teams.</td><td>Working dashboards visible on shop floor and desktops</td></tr>
+<tr><td><strong>Week 4-5</strong></td><td>Add alerting rules. Refine dashboards based on team feedback. Connect additional data sources if needed.</td><td>Context-aware alerts reducing noise. Dashboards refined for daily use.</td></tr>
+<tr><td><strong>Week 6</strong></td><td>Review POC results. Assess value, discuss scaling to additional plants.</td><td>Decision point: scale, adjust, or conclude</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<div class="ft">
+Prepared by Grafana Labs · June 2026<br>
+Learn more: <a href="https://grafana.com" target="_blank">grafana.com</a> · <a href="https://grafana.com/docs/" target="_blank">Documentation</a> · <a href="https://grafana.com/grafana/dashboards/" target="_blank">Dashboard Library</a>
+</div>
+
+<script>
+document.querySelectorAll('.toc a').forEach(l=>{l.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(l.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+</body>
+</html>
